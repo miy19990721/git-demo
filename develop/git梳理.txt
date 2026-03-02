@@ -1,0 +1,74 @@
+Git 
+
+配置全局用户信息
+git config --global user.name "你的用户名"
+git config --global user.email "你的邮箱"
+
+查看配置信息
+git config --list
+
+初始化git 
+git init
+
+如需关联本地仓库和远程仓库
+git remote add 别名 远程仓库地址
+
+关联后验证关联信息
+git remote -v
+
+第一次推送分支到远程 -u：绑定本地和远程分支
+git push -u 别名 分支名
+
+分支名可以通过git branch查看
+
+后续推送不用加-u
+git push 别名 分支名
+
+拉取远程仓库最新代码
+git pull 别名 分支名
+
+查看远程分支
+git remote show 别名
+
+删除远程分支
+git push 别名 --delete 分支名
+
+解除远程仓库关联
+git remote remove 别名
+
+推送的完整流程梳理
+本地文件修改后，暂存
+git add 文件
+提交到本地仓库
+git commit -m “说明”
+推送到远程仓库
+git push 别名 分支名
+
+拉取的完整流程梳理 拉取前要保证本地工作区干净，否则拉取可能触发冲突
+暂存未提交的修改
+git stash
+拉取远程代码
+git pull 别名 分支名
+恢复暂存的修改
+git stash pop
+
+强制拉取
+如果本地修改无需保留，想完全同步远程代码时，可以执行
+git fetch --all
+git reset --hard 别名/分支名
+git pull 别名 分支名
+
+其他命令 git status
+
+回退说明
+工作区修改（放弃本地修改，回到上次提交状态）
+git restore 文件名
+暂存区修改（已add未commit）撤销暂存，保留工作区修改
+git restore --staged 文件名
+已提交（commit未push）回退到历史提交版本
+git reset --hard 哈希值
+哈希值在git log中找到对应历史版本，哈希值取前7位即可
+已推送（push到远程）回退本地+远程版本
+git reset 
+git push -f
+
